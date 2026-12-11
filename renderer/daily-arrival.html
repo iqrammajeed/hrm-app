@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; connect-src 'self' http://localhost:3000 ws://localhost:3000 http://localhost:8005 ws://localhost:8005 https://* wss://*;" />
+    <title>Voctrum WorkHub — Daily Arrival</title>
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <header id="app-navbar"></header>
+    <main>
+      <div class="panel">
+        <h2 style="margin-top:0;">Daily Arrival</h2>
+        <p style="color:#64748b;">Manage your shift clock-in, clock-out, and breaks.</p>
+        <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;">
+          <button id="btn-clock-in">Clock In</button>
+          <button id="btn-clock-out" class="danger">Clock Out</button>
+          <button id="btn-start-break" class="secondary">Start Bio Break</button>
+          <button id="btn-end-break" class="secondary">End Break</button>
+        </div>
+        <p id="arrival-msg" style="margin-top:14px; font-size:13px; color:#475569;"></p>
+      </div>
+    </main>
+    <script src="../node_modules/jquery/dist/jquery.min.js"></script>
+    <script src="./lib/api.js"></script>
+    <script src="./lib/layout.js"></script>
+    <script src="./pages/daily-arrival.js"></script>
+  </body>
+</html>

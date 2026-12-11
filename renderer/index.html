@@ -7,12 +7,11 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; connect-src 'self' http://localhost:3000 ws://localhost:3000 http://localhost:8005 ws://localhost:8005 https://* wss://*;"
     />
-    <title>Voctrum WorkHub — Employee Portal</title>
+    <title>Voctrum WorkHub — Login</title>
     <link rel="stylesheet" href="./styles/main.css" />
   </head>
   <body>
-    <!-- Login View -->
-    <div id="login-view" class="login-wrapper">
+    <div class="login-wrapper">
       <div class="card">
         <div class="brand" style="margin-bottom: 16px;">
           <div class="brand-badge">VT</div>
@@ -32,39 +31,8 @@
       </div>
     </div>
 
-    <!-- App Shell -->
-    <div id="app-shell" class="hidden">
-      <div id="idle-warning" class="idle-banner hidden">
-        <span>You appear idle. A bio break will start in <strong id="idle-countdown">15</strong>s.</span>
-        <button id="cancel-idle-btn" class="secondary">I'm here</button>
-      </div>
-
-      <header>
-        <div class="brand">
-          <div class="brand-badge">VT</div>
-          <span>Voctrum WorkHub</span>
-        </div>
-        <nav id="main-nav"></nav>
-        <div class="user-actions">
-          <span id="user-name"></span>
-          <span id="session-badge" style="font-size: 11px; padding: 3px 8px; border-radius: 999px; background: #dcfce7; color: #166534;">Active</span>
-          <button id="logout-btn" class="danger" style="padding: 6px 10px; font-size: 12px;">Logout</button>
-        </div>
-      </header>
-
-      <main id="main-content"></main>
-    </div>
-
     <script src="../node_modules/jquery/dist/jquery.min.js"></script>
     <script src="./lib/api.js"></script>
-    <script src="./pages/dashboard.js"></script>
-    <script src="./pages/daily-arrival.js"></script>
-    <script src="./pages/employees.js"></script>
-    <script src="./pages/leave.js"></script>
-    <script src="./pages/attendance.js"></script>
-    <script src="./pages/performance.js"></script>
-    <script src="./pages/docs.js"></script>
-    <script src="./pages/support.js"></script>
-    <script src="./app.js"></script>
+    <script src="./pages/login.js"></script>
   </body>
 </html>

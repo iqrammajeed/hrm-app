@@ -1,12 +1,5 @@
-window.AppPages = window.AppPages || {};
-
-window.AppPages.docs = function () {
-  $('#main-content').html(`
-    <div class="panel">
-      <h2 style="margin-top:0;">Company Docs</h2>
-      <div id="docs-list" style="font-size:13px; color:#475569;">Loading documents...</div>
-    </div>
-  `);
+$(function () {
+  if (!window.AppLayout.init('docs')) return;
 
   window.AppAPI.request('/docs', 'GET')
     .then((res) => {
@@ -21,4 +14,4 @@ window.AppPages.docs = function () {
       $('#docs-list').html(`<ul style="list-style:none; padding:0; margin:0;">${items}</ul>`);
     })
     .catch(() => $('#docs-list').text('Failed to load documents.'));
-};
+});

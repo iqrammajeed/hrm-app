@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; connect-src 'self' http://localhost:3000 ws://localhost:3000 http://localhost:8005 ws://localhost:8005 https://* wss://*;" />
+    <title>Voctrum WorkHub — Employees</title>
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <header id="app-navbar"></header>
+    <main>
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h2 style="margin:0;">Employees</h2>
+          <button id="btn-refresh-employees" class="secondary">Refresh</button>
+        </div>
+        <div id="employees-list" style="font-size:13px; color:#475569;">Loading employees...</div>
+      </div>
+    </main>
+    <script src="../node_modules/jquery/dist/jquery.min.js"></script>
+    <script src="./lib/api.js"></script>
+    <script src="./lib/layout.js"></script>
+    <script src="./pages/employees.js"></script>
+  </body>
+</html>

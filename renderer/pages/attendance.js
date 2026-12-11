@@ -1,15 +1,5 @@
-window.AppPages = window.AppPages || {};
-
-window.AppPages.attendance = function () {
-  $('#main-content').html(`
-    <div class="panel">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <h2 style="margin:0;">Attendance</h2>
-        <button id="btn-refresh-attendance" class="secondary">Refresh</button>
-      </div>
-      <div id="attendance-list" style="font-size:13px; color:#475569;">Loading attendance...</div>
-    </div>
-  `);
+$(function () {
+  if (!window.AppLayout.init('attendance')) return;
 
   const load = () => {
     window.AppAPI.request('/attendance', 'GET')
@@ -39,4 +29,4 @@ window.AppPages.attendance = function () {
 
   $('#btn-refresh-attendance').on('click', load);
   load();
-};
+});

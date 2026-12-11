@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; connect-src 'self' http://localhost:3000 ws://localhost:3000 http://localhost:8005 ws://localhost:8005 https://* wss://*;"
+    />
+    <title>Voctrum WorkHub — Dashboard</title>
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <header id="app-navbar"></header>
+
+    <main>
+      <div style="display:grid; grid-template-columns: repeat(12, 1fr); gap:20px;">
+        <!-- Left Column (8 cols) -->
+        <div style="grid-column: span 8; display:flex; flex-direction:column; gap:20px;">
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+            <div class="panel">
+              <h3 style="margin-top:0; font-size:15px;">Holiday Calendar</h3>
+              <div id="dash-holidays" style="font-size:13px; color:#64748b;">No upcoming holidays</div>
+            </div>
+            <div class="panel">
+              <h3 style="margin-top:0; font-size:15px;">Birthdays</h3>
+              <div id="dash-birthdays" style="font-size:13px; color:#64748b;">No birthdays today</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin:0 0 12px; font-size:16px;">TimeSheet &amp; Tasks</h3>
+            <form id="task-form" style="display:flex; gap:8px; margin-bottom:14px;">
+              <input type="text" id="task-input" placeholder="Add a task..." required style="margin-bottom:0; flex:1;" />
+              <button type="submit">Add Task</button>
+            </form>
+            <ul id="dash-tasks" style="list-style:none; padding:0; margin:0; font-size:13px; color:#334155;"></ul>
+          </div>
+        </div>
+
+        <!-- Right Column (4 cols) -->
+        <div style="grid-column: span 4; display:flex; flex-direction:column; gap:20px;">
+          <div class="panel">
+            <h3 style="margin-top:0; font-size:15px;">Time Tracking &amp; Clock</h3>
+            <div id="dash-clock" style="font-size:26px; font-weight:700; color:#4f46e5; margin:8px 0;">--:--:--</div>
+            <div style="font-size:13px; color:#64748b; margin-bottom:12px;">
+              Welcome, <strong id="dash-user"></strong>
+            </div>
+            <div style="font-size:13px; color:#334155;">
+              System Idle: <strong id="idle-readout">0</strong>s
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin-top:0; font-size:15px;">Break Status</h3>
+            <div style="font-size:13px; color:#64748b;">
+              Current Status: <strong id="dash-break-status" style="color:#166534;">Active</strong>
+            </div>
+            <div style="font-size:13px; color:#64748b; margin-top:8px;">
+              Total Working Time: <strong id="dash-working-time">0h 0m</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="../node_modules/jquery/dist/jquery.min.js"></script>
+    <script src="./lib/api.js"></script>
+    <script src="./lib/layout.js"></script>
+    <script src="./pages/dashboard.js"></script>
+  </body>
+</html>

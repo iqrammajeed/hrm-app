@@ -1,20 +1,5 @@
-window.AppPages = window.AppPages || {};
-
-window.AppPages.support = function () {
-  $('#main-content').html(`
-    <div class="panel">
-      <h2 style="margin-top:0;">Help & Support</h2>
-      <form id="ticket-form" style="max-width:420px; margin-bottom:20px;">
-        <label for="ticket-subject">Subject</label>
-        <input type="text" id="ticket-subject" required placeholder="Issue summary" />
-        <label for="ticket-desc">Description</label>
-        <input type="text" id="ticket-desc" required placeholder="Describe the issue" />
-        <button type="submit">Raise Ticket</button>
-      </form>
-      <p id="ticket-msg" style="font-size:13px; color:#475569;"></p>
-      <div id="ticket-list" style="font-size:13px; color:#475569;">Loading tickets...</div>
-    </div>
-  `);
+$(function () {
+  if (!window.AppLayout.init('support')) return;
 
   const load = () => {
     window.AppAPI.request('/support/ticket', 'GET')
@@ -47,4 +32,4 @@ window.AppPages.support = function () {
   });
 
   load();
-};
+});

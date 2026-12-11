@@ -1,12 +1,5 @@
-window.AppPages = window.AppPages || {};
-
-window.AppPages.performance = function () {
-  $('#main-content').html(`
-    <div class="panel">
-      <h2 style="margin-top:0;">Performance</h2>
-      <div id="performance-list" style="font-size:13px; color:#475569;">Loading KPIs...</div>
-    </div>
-  `);
+$(function () {
+  if (!window.AppLayout.init('performance')) return;
 
   window.AppAPI.request('/performance', 'GET')
     .then((res) => {
@@ -21,4 +14,4 @@ window.AppPages.performance = function () {
       $('#performance-list').html(`<ul style="list-style:none; padding:0; margin:0;">${items}</ul>`);
     })
     .catch(() => $('#performance-list').text('Failed to load performance metrics.'));
-};
+});

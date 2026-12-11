@@ -1,15 +1,5 @@
-window.AppPages = window.AppPages || {};
-
-window.AppPages.employees = function () {
-  $('#main-content').html(`
-    <div class="panel">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <h2 style="margin:0;">Employees</h2>
-        <button id="btn-refresh-employees" class="secondary">Refresh</button>
-      </div>
-      <div id="employees-list" style="font-size:13px; color:#475569;">Loading employees...</div>
-    </div>
-  `);
+$(function () {
+  if (!window.AppLayout.init('employees')) return;
 
   const load = () => {
     window.AppAPI.request('/employees', 'GET')
@@ -38,4 +28,4 @@ window.AppPages.employees = function () {
 
   $('#btn-refresh-employees').on('click', load);
   load();
-};
+});

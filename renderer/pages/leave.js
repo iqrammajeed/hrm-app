@@ -1,20 +1,5 @@
-window.AppPages = window.AppPages || {};
-
-window.AppPages.leave = function () {
-  $('#main-content').html(`
-    <div class="panel">
-      <h2 style="margin-top:0;">Leave Management</h2>
-      <form id="leave-form" style="max-width:420px; margin-bottom:20px;">
-        <label for="leave-type">Leave Type</label>
-        <input type="text" id="leave-type" required placeholder="Sick / Casual / Annual" />
-        <label for="leave-reason">Reason</label>
-        <input type="text" id="leave-reason" required placeholder="Brief reason" />
-        <button type="submit">Apply Leave</button>
-      </form>
-      <p id="leave-msg" style="font-size:13px; color:#475569;"></p>
-      <div id="leave-list" style="font-size:13px; color:#475569;">Loading leave records...</div>
-    </div>
-  `);
+$(function () {
+  if (!window.AppLayout.init('leave')) return;
 
   const load = () => {
     window.AppAPI.request('/leave', 'GET')
@@ -47,4 +32,4 @@ window.AppPages.leave = function () {
   });
 
   load();
-};
+});
