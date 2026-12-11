@@ -1,0 +1,27 @@
+appId: com.voctrum.workhub
+productName: Voctrum WorkHub
+directories:
+  output: release
+files:
+  - electron/**/*
+  - renderer/**/*
+  - node_modules/jquery/dist/jquery.min.js
+  - package.json
+win:
+  target:
+    - nsis
+  artifactName: "${productName}-Setup-${version}.${ext}"
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+mac:
+  target:
+    - dmg
+  category: public.app-category.business
+linux:
+  target:
+    - AppImage
+    - deb
+  category: Office
+publish:
+  provider: github

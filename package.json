@@ -1,0 +1,19 @@
+{
+  "name": "voctrum-employee-portal",
+  "version": "0.1.0",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "electron .",
+    "package": "electron-builder"
+  },
+  "dependencies": {
+    "electron-updater": "^6.6.2",
+    "jquery": "^3.7.1",
+    "zod": "^3.25.67"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12"
+  }
+}
